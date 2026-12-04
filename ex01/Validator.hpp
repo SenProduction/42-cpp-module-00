@@ -1,3 +1,4 @@
+#pragma once
 #ifndef VALIDATOR_HPP
 #define VALIDATOR_HPP
 

@@ -6,7 +6,7 @@ CPPVER := -std=c++98
 SRCS := Contact.cpp \
         PhoneBook.cpp \
 		Validator.cpp \
-        Main.cpp
+        main.cpp
 
 OBJS := $(SRCS:.cpp=.o)
 

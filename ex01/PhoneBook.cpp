@@ -25,8 +25,9 @@ Contact PhoneBook::searchContactByIndex(int index) {
     }
     if (isContactExist(index))  {
         return (contacts[index]);
+    } else {
+        std::cout << "Contact not found." << std::endl;
     }
-    std::cout << "Contact not found." << std::endl;
     return (Contact());
 }
 

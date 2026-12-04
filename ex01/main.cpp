@@ -51,17 +51,15 @@ void renderEmptyContactRecords() {
 }
 
 void renderSavedContacts(PhoneBook &phoneBook) {
-    int total_contact = phoneBook.getContactCount();
     int i = 0;
-    while (i < total_contact)
-    {
-        std::cout << "|"
+    std::cout << "|"
             << std::right << std::setw(10) << "Index"
             << "|" << std::setw(10) << "First Name"
             << "|" << std::setw(10) << "Last Name"
             << "|" << std::setw(10) << "Nickname"
             << "|" << std::endl;
-
+    while (i < 8 && phoneBook.isContactExist(i))
+    {
         std::cout << "|"
                 << std::right << std::setw(10) << i
                 << "|" << std::setw(10) << formatField(phoneBook.searchContactByIndex(i).getFirstName())

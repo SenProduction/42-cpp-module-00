@@ -13,7 +13,12 @@ std::string getValidAlphaWord(const std::string& prompt, const std::string& erro
             std::cout << "Stream error. ";
             continue ;
         }
-
+        if (input == "")
+        {
+            std::cin.clear();
+            std::cout << "Invalid empty prompt. Try again." << std::endl;
+            continue ;
+        }
         bool hasNonAlpha = false;
         for (size_t i = 0; i < input.length(); i++) {
             if (!std::isalpha(static_cast<unsigned char>(input[i]))
@@ -43,7 +48,6 @@ long getValidNum(const std::string& prompt, const std::string &errorMsg) {
             std::cout << "Stream error. ";
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
         bool hasNonDigit = false;
         for (size_t i = 0; i < input.length(); i++) {
             if (!std::isdigit(static_cast<unsigned char>(input[i]))) {
@@ -74,7 +78,12 @@ std::string getValidNickname(const std::string& prompt, const std::string& error
             std::cout << "Stream error. ";
             continue ;
         }
-
+        if (input == "")
+        {
+            std::cin.clear();
+            std::cout << "Invalid empty prompt. Try again." << std::endl;
+            continue ;
+        }
         bool hasNonAlpha = false;
         for (size_t i = 0; i < input.length(); i++) {
             if (std::isspace(static_cast<unsigned char>(input[i]))) {
@@ -105,7 +114,12 @@ std::string getValidSecret(const std::string& prompt) {
             std::cout << "Stream error. ";
             continue ;
         }
-
+        if (input == "")
+        {
+            std::cin.clear();
+            std::cout << "Invalid empty prompt. Try again." << std::endl;
+            continue ;
+        }
         return (input);
     }
 }

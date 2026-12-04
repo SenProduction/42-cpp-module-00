@@ -17,12 +17,59 @@ std::string formatField(std::string field)
     return field;
 }
 
+void printCentered(const std::string& text, int width) {
+    int len = static_cast<int>(text.length());
+    if (len >= width) {
+        std::cout << text;
+        return;
+    }
+
+    int leftPad = (width - len) / 2;
+    int rightPad = width - len - leftPad;
+
+    std::cout << "|" << std::setw(leftPad + len) << std::right << text
+              << std::setw(rightPad) << "" << std::left << "|";
+}
+
 void renderMainDisplay() {
     std::cout << "\n===== PHONEBOOK =====" << std::endl;
         std::cout << "1. ADD" << std::endl;
         std::cout << "2. SEARCH" << std::endl;
         std::cout << "3. EXIT" << std::endl;
         std::cout << "Select an option: ";
+}
+
+void renderEmptyContactRecords() {
+    std::cout << "|"
+              << std::right << std::setw(10) << "Index"
+              << "|" << std::setw(10) << "First Name"
+              << "|" << std::setw(10) << "Last Name"
+              << "|" << std::setw(10) << "Nickname"
+              << "|" << std::endl;
+
+    printCentered("No records found", 43);
+}
+
+void renderSavedContacts(PhoneBook &phoneBook) {
+    int total_contact = phoneBook.getContactCount();
+    int i = 0;
+    while (i < total_contact)
+    {
+        std::cout << "|"
+            << std::right << std::setw(10) << "Index"
+            << "|" << std::setw(10) << "First Name"
+            << "|" << std::setw(10) << "Last Name"
+            << "|" << std::setw(10) << "Nickname"
+            << "|" << std::endl;
+
+        std::cout << "|"
+                << std::right << std::setw(10) << i
+                << "|" << std::setw(10) << formatField(phoneBook.searchContactByIndex(i).getFirstName())
+                << "|" << std::setw(10) << formatField(phoneBook.searchContactByIndex(i).getLastName())
+                << "|" << std::setw(10) << formatField(phoneBook.searchContactByIndex(i).getNickname())
+                << "|" << std::endl;
+        i++;
+    }
 }
 
 void renderContact(int index, std::string first,
@@ -89,10 +136,16 @@ int main() {
             contact = promptInput();
             phoneBook.addContact(contact);
         } else if (selected_option == "2" || selected_option == SEARCH) {
-            int index = getValidIndex("Enter index to search from entry (between 0 to 7): ", "Invalid index!");
-            contact = phoneBook.searchContactByIndex(index);
-            if (!contact.getNickname().empty())
-                renderContact(index, contact.getFirstName(), contact.getLastName(), contact.getNickname());
+            if (phoneBook.getContactCount() == 0)
+                renderEmptyContactRecords();
+            else
+            {
+                renderSavedContacts(phoneBook);
+                int index = getValidIndex("Enter index to search from entry: ", "Invalid index!");
+                contact = phoneBook.searchContactByIndex(index);
+                if (!contact.getNickname().empty())
+                    renderContact(index, contact.getFirstName(), contact.getLastName(), contact.getNickname());
+            }
         } else if (selected_option == "3" || selected_option == EXIT) {
             return (0);
         } else {
